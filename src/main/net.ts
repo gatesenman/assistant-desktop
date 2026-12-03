@@ -52,5 +52,5 @@ export const netFetch: typeof fetch = ((input: any, init?: any) => net.fetch(inp
 export function playwrightProxy(mode: ProxyMode, proxyUrl: string): { server: string; bypass: string } | undefined {
   if (mode !== 'custom') return undefined
   const u = normalizeProxyUrl(proxyUrl)
-  return u ? { server: u, bypass: 'localhost,127.0.0.1' } : undefined
+  return u ? { server: u, bypass: 'localhost,127.0.0.1,::1' } : undefined
 }
