@@ -6,20 +6,22 @@ export function fmtTokens(n: number): string {
   return String(Math.round(n))
 }
 
+function signedMoney(n: number, symbol: string, tiny: number, mid: number, tinyDigits: number, midDigits: number): string {
+  if (!Number.isFinite(n) || n === 0) return symbol + '0'
+  const sign = n < 0 ? '-' : ''
+  const a = Math.abs(n)
+  if (a < tiny) return sign + '<' + symbol + String(tiny)
+  if (a < mid) return sign + symbol + a.toFixed(tinyDigits)
+  if (a < 1) return sign + symbol + a.toFixed(midDigits)
+  return sign + symbol + a.toFixed(2)
+}
+
 export function fmtUsd(n: number): string {
-  if (!n) return '$0'
-  if (n < 0.0001) return '<$0.0001'
-  if (n < 0.01) return '$' + n.toFixed(4)
-  if (n < 1) return '$' + n.toFixed(3)
-  return '$' + n.toFixed(2)
+  return signedMoney(n, '$', 0.0001, 0.01, 4, 3)
 }
 
 export function fmtCny(usd: number, rate = 7.1): string {
-  const n = usd * (rate || 7.1)
-  if (!n) return '¥0'
-  if (n < 0.001) return '<¥0.001'
-  if (n < 1) return '¥' + n.toFixed(3)
-  return '¥' + n.toFixed(2)
+  return signedMoney(usd * (rate || 7.1), '¥', 0.001, 1, 3, 3)
 }
 
 /** 缓存命中率（输入中命中缓存的比例） */
