@@ -26,7 +26,10 @@ export function fmtCny(usd: number, rate = 7.1): string {
 
 /** 缓存命中率（输入中命中缓存的比例） */
 export function hitRate(u: UsageNumbers): number {
-  return u.input > 0 ? u.cacheHit / u.input : 0
+  if (!(u.input > 0) || !Number.isFinite(u.cacheHit)) return 0
+  const r = u.cacheHit / u.input
+  if (!Number.isFinite(r) || r < 0) return 0
+  return r > 1 ? 1 : r
 }
 
 /** 一行用量说明：「输入 12.3k（缓存命中 80%）· 输出 512 · $0.0021 ≈ ¥0.015」 */
