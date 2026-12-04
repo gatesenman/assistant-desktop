@@ -9,8 +9,15 @@ export function normalizeProxyUrl(u: string): string | null {
   try {
     const url = new URL(withScheme)
     if (!/^(http|https|socks|socks4|socks5):$/.test(url.protocol)) return null
-    if (!url.hostname || !url.port) return null
-    return `${url.protocol}//${url.hostname}:${url.port}`
+    if (!url.hostname) return null
+    const port = url.port || (url.protocol === 'https:' ? '443' : url.protocol === 'http:' ? '80' : '')
+    if (!port) return null
+    const auth = url.username
+      ? `${decodeURIComponent(url.username)}${url.password ? ':' + decodeURIComponent(url.password) : ''}@`
+      : ''
+    const raw = url.hostname
+    const host = raw.includes(':') && !raw.startsWith('[') ? `[${raw}]` : raw
+    return `${url.protocol}//${auth}${host}:${port}`
   } catch {
     return null
   }
@@ -45,5 +52,5 @@ export const netFetch: typeof fetch = ((input: any, init?: any) => net.fetch(inp
 export function playwrightProxy(mode: ProxyMode, proxyUrl: string): { server: string; bypass: string } | undefined {
   if (mode !== 'custom') return undefined
   const u = normalizeProxyUrl(proxyUrl)
-  return u ? { server: u, bypass: 'localhost,127.0.0.1' } : undefined
+  return u ? { server: u, bypass: 'localhost,127.0.0.1,::1' } : undefined
 }
