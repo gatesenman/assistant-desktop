@@ -6,7 +6,7 @@
 
 **0.8.0** · 能 7×24 操控整臺電腦的多智能體桌面 AI 助理。支持任意 OpenAI 相容接口，介面爲簡體中文，可切換淺色 / 深色。
 
-*瀏覽器設置 / Browser settings*
+*瀏覽器設定 / Browser settings*
 
 *對話與軌跡回放 / Chat and trajectory replay*
 
@@ -41,9 +41,9 @@ npm run dist:win     # 如需自行打包 Windows 安裝包
 
 ## 介面截圖
 
-![瀏覽器設置](docs/screenshots/01-browser-settings.png)
+![瀏覽器設定](docs/screenshots/01-browser-settings.png)
 
-*瀏覽器設置*
+*瀏覽器設定*
 
 ![對話與軌跡回放](docs/screenshots/02-chat-ready.png)
 
