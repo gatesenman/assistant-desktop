@@ -1,3 +1,4 @@
+import { createRequire } from 'module';
 import { app, BrowserWindow, globalShortcut, ipcMain, Menu, Notification, powerSaveBlocker, screen, shell, nativeImage, safeStorage, Tray } from 'electron'
 import path from 'path'
 import { spawn } from 'child_process'
@@ -1538,3 +1539,24 @@ if (!gotLock) {
     void mcp?.closeAll()
   })
 }
+
+/* gatesenman: version-check + online-update + copyright */
+try {
+  const __gsuRequire = createRequire(import.meta.url);
+  const __gsu = __gsuRequire("./gatesenmanUpdateBridge.cjs");
+  const __electron = __gsuRequire('electron');
+  const __pkg = __gsuRequire("../../package.json");
+  __gsu.registerGatesenmanUpdates({
+    app: __electron.app,
+    Menu: __electron.Menu,
+    dialog: __electron.dialog,
+    shell: __electron.shell,
+    ipcMain: __electron.ipcMain,
+    owner: 'gatesenman',
+    repo: "assistant-desktop",
+    productName: __pkg.productName || __pkg.name || "assistant-desktop",
+  });
+} catch (e) {
+  console.warn('[gatesenman-update] bridge failed', e);
+}
+
